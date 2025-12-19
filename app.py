@@ -1,10 +1,13 @@
 from flask import Flask, render_template, request
-import numpy as np
 import pickle
+import numpy as np
+import os
 
 app = Flask(__name__)
 
-model = pickle.load(open("model.pkl", "rb"))
+model = pickle.load(
+    open(os.path.join(os.path.dirname(__file__), "model.pkl"), "rb")
+)
 
 @app.route("/")
 def home():
@@ -12,7 +15,7 @@ def home():
 
 @app.route("/predict", methods=["POST"])
 def predict():
-    features = [
+    data = [
         float(request.form["age"]),
         float(request.form["sex"]),
         float(request.form["cp"]),
@@ -25,14 +28,15 @@ def predict():
         float(request.form["oldpeak"]),
         float(request.form["slope"]),
         float(request.form["ca"]),
-        float(request.form["thal"]),
+        float(request.form["thal"])
     ]
 
-    prediction = model.predict([features])
+    prediction = model.predict([data])[0]
 
-    result = "Heart Disease Detected" if prediction[0] == 1 else "No Heart Disease"
-
-    return render_template("index.html", prediction=result)
+    return render_template(
+        "index.html",
+        prediction_text="Heart Disease Detected" if prediction == 1 else "No Heart Disease"
+    )
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run()
