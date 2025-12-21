@@ -1,0 +1,24 @@
+/* Body background */
+body {
+    background-color: #f8f9fa;
+}
+
+/* Card styling */
+.card {
+    border-radius: 15px;
+}
+
+/* Input fields */
+input.form-control {
+    border-radius: 8px;
+}
+
+/* Buttons */
+button.btn-danger {
+    border-radius: 8px;
+}
+
+/* Alerts */
+.alert {
+    font-weight: bold;
+}

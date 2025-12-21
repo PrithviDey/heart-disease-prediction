@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Heart Disease Prediction</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="card shadow-lg p-4">
+        <h2 class="text-center text-danger mb-4">❤️ Heart Disease Prediction</h2>
+
+        <!-- Logout Button -->
+        <div class="text-end mb-3">
+            <a href="{{ url_for('logout') }}" class="btn btn-secondary btn-sm">Logout</a>
+        </div>
+
+        <!-- Prediction Form -->
+        <form action="/predict" method="post">
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <label class="form-label">Age</label>
+                    <input class="form-control" name="age" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Sex (1=Male, 0=Female)</label>
+                    <input class="form-control" name="sex" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Chest Pain Type</label>
+                    <input class="form-control" name="cp" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Resting BP</label>
+                    <input class="form-control" name="trestbps" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Cholesterol</label>
+                    <input class="form-control" name="chol" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Fasting Blood Sugar</label>
+                    <input class="form-control" name="fbs" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Rest ECG</label>
+                    <input class="form-control" name="restecg" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Max Heart Rate</label>
+                    <input class="form-control" name="thalach" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Exercise Angina</label>
+                    <input class="form-control" name="exang" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Oldpeak</label>
+                    <input class="form-control" name="oldpeak" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Slope</label>
+                    <input class="form-control" name="slope" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">CA</label>
+                    <input class="form-control" name="ca" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Thal</label>
+                    <input class="form-control" name="thal" required>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-4">
+                <button class="btn btn-danger btn-lg">Predict</button>
+            </div>
+        </form>
+
+        <!-- Prediction Result -->
+        {% if prediction_text %}
+            <div class="alert alert-info text-center mt-4">
+                <strong>{{ prediction_text }}</strong>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
